@@ -59,19 +59,13 @@ function checkAuthOnLoad() {
   }
 }
 
-function handleLogin(e) {
-  e.preventDefault();
-  const user = document.getElementById("loginUsername").value.trim();
-  const pass = document.getElementById("loginPassword").value.trim();
-  const errBox = document.getElementById("loginError");
-
-  if (user === HVACPLUS && pass === DFGHK@FSKHJF7feuhf) {
-    errBox.style.display = "none";
+function handleLogin(enteredUser, enteredPass) {
+  // بررسی تطابق با نام کاربری و رمز عبور جدید شما
+  if (enteredUser === "HVAC_PLUS" && enteredPass === "DFGHK@FSKHJF7feuhf") {
     sessionStorage.setItem(STORAGE_KEYS.AUTH, "true");
-    unlockApp();
-  } else {
-    errBox.style.display = "block";
+    return true;
   }
+  return false;
 }
 
 function unlockApp() {
