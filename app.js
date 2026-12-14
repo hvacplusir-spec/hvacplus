@@ -12,41 +12,35 @@ const STORAGE_KEYS = {
   PROJECTS: "hvac_plus_saved_projects_v1"
 };
 
-// تابع امن بررسی لاگین برای تطبیق با رمز جدید شما
-function validateLogin(user, pass) {
-  return (user === AUTH_CREDENTIAL_USER && pass === AUTH_CREDENTIAL_PASS);
+// تابع بررسی ورود کاربر (متصل به فرم index.html)
+function handleLogin(event) {
+  if (event) event.preventDefault(); // جلوگیری از رفرش ناخواسته صفحه
+
+  const userInput = document.getElementById('loginUsername')?.value.trim();
+  const passInput = document.getElementById('loginPassword')?.value.trim();
+  const errorBox = document.getElementById('loginError');
+
+  if (userInput === AUTH_CREDENTIAL_USER && passInput === AUTH_CREDENTIAL_PASS) {
+    sessionStorage.setItem(STORAGE_KEYS.AUTH, "true");
+    if (errorBox) errorBox.style.display = 'none';
+    
+    // مخفی کردن صفحه لاگین و نمایش محیط اصلی برنامه
+    const loginView = document.getElementById('loginView');
+    const appView = document.getElementById('appView');
+    const btnLogout = document.getElementById('btnLogout');
+    
+    if (loginView) loginView.style.display = 'none';
+    if (appView) appView.style.display = 'flex';
+    if (btnLogout) btnLogout.style.display = 'inline-flex';
+
+    // اجرای توابع مقداردهی اولیه برنامه
+    if (typeof initApp === 'function') initApp();
+    return true;
+  } else {
+    if (errorBox) errorBox.style.display = 'block';
+    return false;
+  }
 }
-
-// وضعیت سراسری محاسبات پروژه فعال
-const AppState = {
-  currentProjectId: null,
-  loads: {
-    coolingWatts: 0,
-    coolingSensibleW: 0,
-    coolingLatentW: 0,
-    coolingBTU: 0,
-    coolingKW: 0,
-    coolingTR: 0,
-    heatingWatts: 0,
-    heatingKW: 0,
-    heatingKcal: 0,
-    heatingBTU: 0,
-    supplyCFM: 0,
-    supplyM3h: 0,
-    freshAirCFM: 0,
-    breakdown: []
-  },
-  pipingSummary: {
-    hydronic: {},
-    sanitary: {},
-    gas: {},
-    duct: {},
-    drainage: {},
-    collector: {}
-  },
-  equipmentSummary: []
-};
-
 /* ======================== ۱. مدیریت احراز هویت، تم و ناوبری ======================== */
 
 function checkAuthOnLoad() {
