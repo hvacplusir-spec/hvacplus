@@ -59,15 +59,27 @@ function checkAuthOnLoad() {
   }
 }
 
-function handleLogin(enteredUser, enteredPass) {
-  // بررسی تطابق با نام کاربری و رمز عبور جدید شما
-  if (enteredUser === "HVAC_PLUS" && enteredPass === "DFGHK@FSKHJF7feuhf") {
-    sessionStorage.setItem(STORAGE_KEYS.AUTH, "true");
-    return true;
-  }
-  return false;
-}
+// تابع کامل و اصلاح‌شده مدیریت لاگین
+function handleLogin(event) {
+  if (event) event.preventDefault(); // جلوگیری از رفرش شدن صفحه
 
+  const userInput = document.getElementById('loginUsername')?.value.trim() || document.getElementById('username')?.value.trim();
+  const passInput = document.getElementById('loginPassword')?.value.trim() || document.getElementById('password')?.value.trim();
+
+  if (userInput === "HVAC_PLUS" && passInput === "DFGHK@FSKHJF7feuhf") {
+    sessionStorage.setItem(STORAGE_KEYS.AUTH, "true");
+    // بارگذاری پنل اصلی یا رفرش بخش نمایشی
+    if (typeof showMainApp === 'function') {
+      showMainApp();
+    } else {
+      location.reload(); // بارگذاری مجدد صفحه برای ورود موفق
+    }
+    return true;
+  } else {
+    alert("نام کاربری یا رمز عبور اشتباه است!");
+    return false;
+  }
+}
 function unlockApp() {
   document.getElementById("loginView").style.display = "none";
   document.getElementById("appView").classList.add("active");
