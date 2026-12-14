@@ -58,7 +58,7 @@ function handleLogin(e) {
   const pass = document.getElementById("loginPassword").value.trim();
   const errBox = document.getElementById("loginError");
 
-  if (user === HVACPLUS && pass === HVACPLUS) {
+  if (user === HVACPLUS && pass === DFGHK@FSKHJF7feuhf) {
     errBox.style.display = "none";
     sessionStorage.setItem(STORAGE_KEYS.AUTH, "true");
     unlockApp();
