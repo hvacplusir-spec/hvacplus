@@ -3,7 +3,7 @@
    گروه مهندسی HVAC PLUS | تنظیم و ویراستار: مهندس مسلم صادقی
    ========================================================================== */
 
-const AUTH_CREDENTIAL = "HVACPLUS";
+const AUTH_CREDENTIAL = "HVAC_PLUS";
 const STORAGE_KEYS = {
   AUTH: "hvac_plus_auth_session",
   THEME: "hvac_plus_theme",
